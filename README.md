@@ -43,3 +43,14 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+---
+
+## Deploy (Render / Docker)
+
+The included [Dockerfile](Dockerfile) builds the React frontend and serves both `/api/*` and the UI from FastAPI on a single port:
+
+1. Push to GitHub (already configured).
+2. In **Render** → **New +** → **Blueprint** (or **Web Service**), connect `gannamanenideepak/TradeTick`.
+3. Render automatically reads [render.yaml](render.yaml) and prompts for your 6 API keys (`GOOGLE_API_KEY`, `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `LANGSMITH_API_KEY`).
+4. Click **Deploy** — health check runs at `/api/health`.
