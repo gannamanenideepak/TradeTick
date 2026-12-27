@@ -230,10 +230,26 @@ function loadNote(): Promise<HTMLImageElement | HTMLCanvasElement> {
       resolve(f);
     };
     if (!NOTE_IMAGE.startsWith("http") && !NOTE_IMAGE.startsWith("data:")) return fallback();
+    let settled = false;
+    const done = (res: HTMLImageElement | HTMLCanvasElement) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(res);
+    };
+    const timer = setTimeout(() => {
+      const f = document.createElement("canvas");
+      f.width = 1792; f.height = 768;
+      const k = f.getContext("2d")!;
+      k.fillStyle = "#cfe0c8"; k.fillRect(0, 0, 1792, 768);
+      k.strokeStyle = "#1f6b3a"; k.lineWidth = 24; k.strokeRect(40, 40, 1712, 688);
+      k.fillStyle = "#1f6b3a"; k.font = "420px Anton, Impact, sans-serif"; k.textAlign = "center"; k.fillText("$100", 896, 560);
+      done(f);
+    }, 2500);
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = fallback;
+    img.onload = () => done(img);
+    img.onerror = () => done(img.width ? img : (() => { const f = document.createElement("canvas"); f.width = 1792; f.height = 768; const k = f.getContext("2d")!; k.fillStyle = "#cfe0c8"; k.fillRect(0, 0, 1792, 768); k.strokeStyle = "#1f6b3a"; k.lineWidth = 24; k.strokeRect(40, 40, 1712, 688); k.fillStyle = "#1f6b3a"; k.font = "420px Anton, Impact, sans-serif"; k.textAlign = "center"; k.fillText("$100", 896, 560); return f; })());
     img.src = NOTE_IMAGE;
   });
 }
@@ -248,8 +264,8 @@ function runScene(
   let raf = 0, alive = true;
   if (!gl) return () => {};
 
-  /* virtual (infinite) scroll */
-  let vs = 0;
+  /* virtual (infinite) scroll — start with cylinder formed so hero is visible immediately */
+  let vs = (typeof window !== "undefined" ? window.innerHeight : 800) * BEND_DIST;
   let scrollTimer: ReturnType<typeof setTimeout> | undefined;
   let isScrolling = false;
   const add = (d: number) => {
@@ -355,7 +371,7 @@ function runScene(
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const clamp = (a: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, a));
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let tick = 0, vsS = 0, auto = 0, T = 0, last = performance.now(), W = 0, Hh = 0;
+    let tick = 0, vsS = vs, auto = 0, T = 0, last = performance.now(), W = 0, Hh = 0;
 
     const frame = (now: number) => {
       if (!alive) return;

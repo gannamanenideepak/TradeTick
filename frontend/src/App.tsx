@@ -37,7 +37,7 @@ export function App() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, y: 18, scale: 0.985 },
+        showLanding ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.985 },
         {
           opacity: 1,
           y: 0,
