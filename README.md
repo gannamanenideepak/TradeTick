@@ -2,9 +2,7 @@
 
 ## Live Demo
 
-<video src="https://github.com/gannamanenideepak/TradeTick/raw/main/assets/demo.mov" controls muted playsinline width="100%"></video>
-
-> If the inline player doesn't load in your browser, **[watch or download the demo recording](assets/demo.mov)**.
+![TradeTick Demo](assets/demo.gif)
 
 **TradeTick** is a single-user AI stock trading analyst and paper-trading platform built with **FastAPI**, **LangChain**, **Gemini 3.5 Flash Lite**, **LangSmith**, and **React / TypeScript / WebGL2 / GSAP**.
 
